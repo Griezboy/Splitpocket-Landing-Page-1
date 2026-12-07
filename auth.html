@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register or Log in | SplitPocket</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+
+    <div class="top-bar">
+      <a href="join.html" class="icon-btn" aria-label="Back to subscription">&larr;</a>
+    </div>
+    <div class="logo">SplitPocket</div>
+
+    <!-- Switch between the two flows -->
+    <div class="tabs">
+      <button id="tab-register" class="active">Register</button>
+      <button id="tab-login">Log in</button>
+    </div>
+
+    <!-- ===== REGISTER ===== -->
+    <!-- Step 1: name -->
+    <section class="step show" data-flow="register" data-step="1">
+      <h2>Create your account</h2>
+      <p class="sub">Let's start with your name.</p>
+      <div class="field">
+        <label for="first-name">First name</label>
+        <input id="first-name" type="text" placeholder="Enter your first name" />
+      </div>
+      <div class="field">
+        <label for="last-name">Last name</label>
+        <input id="last-name" type="text" placeholder="Enter your last name" />
+      </div>
+      <p class="error"></p>
+      <button class="btn next">Continue</button>
+    </section>
+
+    <!-- Step 2: email and phone -->
+    <section class="step" data-flow="register" data-step="2">
+      <h2>Your contact details</h2>
+      <p class="sub">We'll send a code to confirm it's you.</p>
+      <div class="field">
+        <label for="reg-email">Email address</label>
+        <input id="reg-email" type="email" placeholder="Enter your email" />
+      </div>
+      <div class="field">
+        <label for="reg-phone">Phone number</label>
+        <input id="reg-phone" type="tel" placeholder="e.g. 08012345678" />
+      </div>
+      <p class="error"></p>
+      <button class="btn next">Send code</button>
+      <button class="btn-link back-link back">Back</button>
+      <p class="terms">By continuing you agree to our <a href="https://www.getsplitpocket.com/terms-and-conditions">Terms</a> and <a href="https://www.getsplitpocket.com/privacy-policy">Privacy Policy</a>.</p>
+    </section>
+
+    <!-- ===== LOG IN ===== -->
+    <section class="step" data-flow="login" data-step="1">
+      <h2>Welcome back</h2>
+      <p class="sub">Enter your email or phone number to log in.</p>
+      <div class="field">
+        <label for="login-id">Email or phone number</label>
+        <input id="login-id" type="text" placeholder="Enter your email or phone" />
+      </div>
+      <p class="error"></p>
+      <button class="btn next">Send code</button>
+    </section>
+
+    <!-- ===== OTP (shared by both flows) ===== -->
+    <section class="step" data-flow="otp" data-step="otp">
+      <h2>Enter the code</h2>
+      <p class="sub">We sent a 6-digit code to <b id="sent-to"></b>.</p>
+      <div class="otp">
+        <input type="text" inputmode="numeric" maxlength="1" />
+        <input type="text" inputmode="numeric" maxlength="1" />
+        <input type="text" inputmode="numeric" maxlength="1" />
+        <input type="text" inputmode="numeric" maxlength="1" />
+        <input type="text" inputmode="numeric" maxlength="1" />
+        <input type="text" inputmode="numeric" maxlength="1" />
+      </div>
+      <p class="error" id="otp-error"></p>
+      <p class="resend">
+        <span id="timer-text">Resend code in <b id="timer">30</b>s</span>
+        <button class="btn-link" id="resend" style="display:none">Resend code</button>
+      </p>
+      <button class="btn" id="verify">Verify</button>
+      <button class="btn-link back-link back">Back</button>
+    </section>
+
+    <!-- ===== DONE ===== -->
+    <section class="step success" data-flow="done" data-step="done">
+      <div class="tick">&#10003;</div>
+      <h2 id="done-title">You're in!</h2>
+      <p class="sub">Continue to complete joining Surfshark Starter #0001.</p>
+      <a href="join.html" class="btn">Back to subscription</a>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
