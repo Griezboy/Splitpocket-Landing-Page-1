@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Subscription details | SplitPocket</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+
+    <!-- Top bar: back, title, save, share -->
+    <div class="top-bar">
+      <a href="javascript:history.back()" class="icon-btn" aria-label="Go back">&larr;</a>
+      <h1>Subscription details</h1>
+      <button class="icon-btn" id="save-btn" aria-label="Save">&#9734;</button>
+      <button class="icon-btn" id="share-btn" aria-label="Share">&#8599;</button>
+    </div>
+
+    <!-- Plan name and price -->
+    <div class="plan">
+      <img src="surfshark-icon.png" alt="Surfshark logo" />
+      <div>
+        <h2>Surfshark</h2>
+        <p>Surfshark Starter #0001</p>
+        <p class="price">₦2,778/mo</p>
+      </div>
+    </div>
+
+    <!-- Description with See more -->
+    <p class="description" id="desc">
+      Securely share Surfshark subscription for just ₦2,778 per month. Protect your connection and browse with…
+    </p>
+    <button class="see-more" id="see-more">See more</button>
+
+    <!-- Savings banner -->
+    <div class="save-box">
+      <span class="tick">&#10003;</span>
+      <div>
+        <strong>You will save 90% on this plan</strong>
+        <small>Full price <s>₦28,000/mo</s>, you pay just ₦2,778/mo</small>
+      </div>
+    </div>
+
+    <!-- Host -->
+    <div class="host">
+      <span class="avatar">CH</span>
+      Cypresshill <span class="verified">&#10004;</span>
+    </div>
+
+    <!-- Numbers -->
+    <div class="stats">
+      <div><span>Price per seat</span><b>₦2,778/Mo</b></div>
+      <div><span>Total seats</span><b>12</b></div>
+      <div><span>Seats filled</span><b>9/12</b></div>
+      <div><span>Seats left</span><b>3</b></div>
+      <div><span>Started</span><b>31 Oct 2026</b></div>
+      <div><span>Next billing date</span><b>30 Dec 2026</b></div>
+    </div>
+
+    <!-- Seats bar (9 of 12 = 75%) -->
+    <div class="seats-left">&#128101; 3 seats left</div>
+    <div class="bar"><div></div></div>
+
+    <!-- Members -->
+    <section class="members">
+      <h3>Members (9)</h3>
+
+      <div class="member">
+        <span class="avatar">K</span>
+        <div class="info"><b>King</b><small>Joined 23 Nov 2026</small></div>
+        <span class="amount">+₦3,460</span>
+      </div>
+
+      <div class="member">
+        <span class="avatar">A</span>
+        <div class="info"><b>Alameen</b><small>Joined 25 Nov 2026</small></div>
+        <span class="amount">+₦3,334</span>
+      </div>
+
+      <a href="#" class="view-all">View all members</a>
+    </section>
+
+    <!-- Goes to the register / log in page -->
+    <a href="auth.html" class="btn">Join Now</a>
+
+  </main>
+
+  <script>
+    // See more / See less
+    var fullText = "Securely share Surfshark subscription for just ₦2,778 per month. Protect your connection and browse with complete privacy. (Replace with the full description.)";
+    var shortText = document.getElementById("desc").textContent.trim();
+    var seeMore = document.getElementById("see-more");
+    var open = false;
+    seeMore.onclick = function () {
+      open = !open;
+      document.getElementById("desc").textContent = open ? fullText : shortText;
+      seeMore.textContent = open ? "See less" : "See more";
+    };
+
+    // Save toggle
+    var saveBtn = document.getElementById("save-btn");
+    saveBtn.onclick = function () {
+      saveBtn.classList.toggle("saved");
+      saveBtn.innerHTML = saveBtn.classList.contains("saved") ? "&#9733;" : "&#9734;";
+    };
+
+    // Share (uses the phone's share sheet, falls back to copying the link)
+    document.getElementById("share-btn").onclick = function () {
+      if (navigator.share) {
+        navigator.share({ title: "Surfshark on SplitPocket", url: location.href });
+      } else {
+        navigator.clipboard.writeText(location.href);
+        alert("Link copied");
+      }
+    };
+  </script>
+</body>
+</html>
